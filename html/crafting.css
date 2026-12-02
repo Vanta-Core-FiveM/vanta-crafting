@@ -1,0 +1,43 @@
+/* vanta-crafting: the bench menu and the skill check. Components and colours come from vanta.css. */
+html, body { margin: 0; height: 100%; overflow: hidden; background: transparent; font-family: var(--v-font); color: var(--v-text); }
+.is-hidden { display: none !important; }
+button, input { font-family: inherit; }
+
+/* ── bench menu ── */
+.page { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(0, 0, 0, 0.35); }
+.page__card { width: 600px; max-width: calc(100vw - 32px); max-height: 82vh; display: flex; flex-direction: column; padding: 18px; background: rgba(10, 11, 15, 0.94); animation: pop 0.2s var(--v-ease) both; }
+.page__head { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 12px; }
+.page__head h2 { margin: 2px 0 0; }
+.page__right { display: flex; align-items: center; gap: 8px; }
+.page__close { width: 28px; height: 28px; border: 0; border-radius: 8px; cursor: pointer; color: var(--v-text-2); background: rgba(255, 255, 255, 0.06); font: 700 15px/1 var(--v-font); }
+.page__close:hover { color: var(--v-text); background: rgba(255, 255, 255, 0.12); }
+.page__list { display: grid; gap: 8px; overflow: auto; padding-right: 2px; }
+.page__empty { color: var(--v-text-3); font-size: 13px; margin: 8px 0; }
+
+.recipe { display: grid; grid-template-columns: 52px 1fr auto; gap: 12px; align-items: center; padding: 12px; border-radius: 12px; background: var(--v-surface); box-shadow: inset 0 0 0 1px var(--v-border); }
+.recipe.is-locked { opacity: 0.55; }
+.recipe__art { width: 52px; height: 52px; border-radius: 10px; background: rgba(255, 255, 255, 0.05); display: grid; place-items: center; overflow: hidden; }
+.recipe__art img { width: 44px; height: 44px; object-fit: contain; }
+.recipe__name { font-weight: 650; font-size: 14.5px; }
+.recipe__needs { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 4px; font-size: 12px; color: var(--v-text-2); }
+.recipe__needs .is-short { color: var(--v-danger); }
+.recipe__lock { margin-top: 4px; font-size: 12px; color: var(--v-warning); }
+.recipe__act { display: flex; gap: 6px; align-items: center; }
+.recipe__act .v-input { width: 64px; height: 32px; }
+.recipe__act .v-btn { height: 32px; padding: 0 12px; font-size: 12.5px; }
+
+/* ── skill check ── */
+.skill { position: fixed; left: 50%; bottom: 16vh; transform: translateX(-50%); }
+.skill__body { width: 420px; max-width: calc(100vw - 32px); padding: 16px 18px; background: rgba(10, 11, 15, 0.94); animation: pop 0.2s var(--v-ease) both; }
+.skill__head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12px; }
+.skill__head strong { font-size: 15px; }
+.skill__head small { color: var(--v-text-2); font-size: 12px; font-variant-numeric: tabular-nums; }
+.skill__track { position: relative; height: 14px; border-radius: 7px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+.skill__zone { position: absolute; top: 0; bottom: 0; border-radius: 7px; background: var(--v-accent); box-shadow: 0 0 14px var(--v-accent-glow); }
+.skill__needle { position: absolute; top: -3px; bottom: -3px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: #fff; box-shadow: 0 0 8px rgba(255, 255, 255, 0.8); }
+.skill.is-hit .skill__zone { background: var(--v-success); }
+.skill.is-miss .skill__zone { background: var(--v-danger); }
+.skill__hint { margin: 10px 0 0; color: var(--v-text-3); font-size: 12px; text-align: center; }
+kbd { padding: 1px 6px; border-radius: 5px; background: rgba(255, 255, 255, 0.1); color: var(--v-text); font: 600 11px var(--v-font); }
+
+@keyframes pop { from { opacity: 0; transform: translateY(6px) scale(0.98); } to { opacity: 1; transform: none; } }
